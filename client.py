@@ -1,37 +1,61 @@
-import requests
+import asyncio
+import aiohttp
+async def main():
+    async with aiohttp.ClientSession() as session:
+        # создание пользователя
+        response = await session.post(
+            "http://localhost:8080/users",
+            json={"name": "Данил", "password": "12345678"},
+        )
+        print(response.status)
+        print(await response.json())
+
+        # получить данные пользователя        
+#         response = await session.get("http://localhost:8080/users/3")
+#         print(response.status)
+#         print(await response.json())
+        
+#         # обновить пользователя
+        # response = await session.patch("http://localhost:8080/users/1",
+        #                                json={"name": "Жора"})
+        # print(response.status)
+        # print(await response.json())
+        
+        # Удалить пользователя
+        # response = await session.delete("http://localhost:8080/users/3")
+        # print(response.status)
+        # print(await response.json())
 
 
-# Создать пользователя (если ещё нет)
-respons = requests.post('http://127.0.0.1:5000/user',
-                        json={'name': 'Юля', 'password': '12345678'})
+    # ###########################
+    #     # создать объявление
+        # response = await session.post("http://localhost:8080/ads",
+        #         json={
+        #             'title': 'куплю ноутбук',
+        #             'description': 'любой',
+        #             'owner_id': 2
+        #             })
+        # print(response.status)
+        # print(await response.json())
 
-# получить пользователя
-# respons = requests.get('http://127.0.0.1:5000/user/1')
- 
-# обновить данные пользователя 
-# respons = requests.patch('http://127.0.0.1:5000/user/3',
-#                         json={'name': 'уже не гена'})
+    # Получить объявление
+        # response = await session.get("http://localhost:8080/ads/3")
 
-# удалить пользователя
-# respons = requests.delete('http://127.0.0.1:5000/user/3')
+        # print(response.status)
+        # print(await response.json())
 
-###############################################################
-# Создать объявление
-# respons = requests.post('http://127.0.0.1:5000/ad', json={
-#     'title': 'куплю ноутбук',
-#     'description': 'любой',
-#     'owner_id': 1
-# })
+    #     # Обновить
+        # response = await session.patch("http://localhost:8080/ads/4",
+        #         json={
+        #             'title': 'продам ноутбук',
+        #             })
+        # print(response.status)
+        # print(await response.json())
 
-# Получить
-# respons = requests.get('http://127.0.0.1:5000/ad/2')
+    #     # Удалить
 
-# Обновить
-# respons = requests.patch('http://127.0.0.1:5000/ad/2', json={
-#     'title': 'СРОЧНО продам MacBook!'
-# })
+        # response = await session.delete("http://localhost:8080/ads/1")
+        # print(response.status)
+        # print(await response.json())
 
-# # Удалить
-# respons = requests.delete('http://127.0.0.1:5000/ad/1')
-print(respons.text)
-print(respons.status_code)
+asyncio.run(main())

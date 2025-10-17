@@ -1,6 +1,5 @@
-Flask==3.0.3
+aiohttp==3.9.5
 SQLAlchemy==2.0.32
-psycopg2-binary==2.9.9
-pydantic==2.8.2
-Flask-Bcrypt==1.0.1
+asyncpg==0.29.0
+bcrypt==4.2.0
 alembic==1.13.3
